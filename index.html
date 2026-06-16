@@ -214,6 +214,45 @@
   .meetings-iframe-container { width: 100% !important; height: 100% !important; min-height: calc(100vh - 74px); }
   .meetings-iframe-container iframe { width: 100% !important; height: 100% !important; min-height: calc(100vh - 74px); border: none; }
 
+  /* ── CALENDAR LOADING ── */
+  .calendar-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: calc(100vh - 74px);
+  }
+  .calendar-loading {
+    position: absolute;
+    inset: 0;
+    background: #f4f6fb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    z-index: 1;
+    transition: opacity .3s;
+  }
+  .calendar-loading.hidden { opacity: 0; pointer-events: none; }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+  }
+  .meetings-iframe-container { width: 100% !important; min-height: calc(100vh - 74px); }
+  .meetings-iframe-container iframe { width: 100% !important; min-height: calc(100vh - 74px); border: none; }
+
   /* ── TRUST BAR ── */
   .trust-bar {
     background: var(--light-gray);
@@ -323,10 +362,16 @@
 
   <!-- RIGHT -->
   <div class="right-panel">
-    <!-- Start of Meetings Embed Script -->
-    <div class="meetings-iframe-container" data-src="https://meetings.hubspot.com/tom-broschinsky?embed=true"></div>
-    <script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
-    <!-- End of Meetings Embed Script -->
+    <div class="calendar-wrap">
+      <div class="calendar-loading" id="cal-loading">
+        <div class="spinner"></div>
+        <div class="loading-text">Loading Calendar…</div>
+      </div>
+      <!-- Start of Meetings Embed Script -->
+      <div class="meetings-iframe-container" data-src="https://meetings.hubspot.com/tom-broschinsky?embed=true"></div>
+      <script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
+      <!-- End of Meetings Embed Script -->
+    </div>
   </div>
 
 </div>
@@ -359,5 +404,24 @@
   </div>
 </footer>
 
+<script>
+  // Hide loading overlay once HubSpot meetings iframe appears
+  const observer = new MutationObserver(() => {
+    const iframe = document.querySelector('.meetings-iframe-container iframe');
+    if (iframe) {
+      iframe.addEventListener('load', () => {
+        const loader = document.getElementById('cal-loading');
+        if (loader) loader.classList.add('hidden');
+      });
+      observer.disconnect();
+    }
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+  // Fallback: hide after 6s regardless
+  setTimeout(() => {
+    const loader = document.getElementById('cal-loading');
+    if (loader) loader.classList.add('hidden');
+  }, 6000);
+</script>
 </body>
 </html>
