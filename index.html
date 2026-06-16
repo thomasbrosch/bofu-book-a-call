@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Call | MTE BridgeSaw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary:    #2e3394;
+    --accent:     #0071be;
+    --hover:      #5c99e6;
+    --body-text:  #141413;
+    --dark-gray:  #303030;
+    --mid-gray:   #6c757d;
+    --page-bg:    #faf9f5;
+    --white:      #ffffff;
+    --light-gray: #eeeeee;
+    --border:     #dee2e6;
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body:    'Barlow', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--body-text); background: var(--page-bg); font-size: 16px; line-height: 1.6; }
+  img { max-width: 100%; display: block; }
+
+  /* ── NAV ── */
+  .lp-nav {
+    background: var(--primary);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(0,0,0,.25);
+  }
+  .lp-nav .logo img { height: 46px; width: auto; }
+  .lp-nav .phone {
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: .03em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lp-nav .phone:hover { color: #ffd166; }
+
+  /* ── HERO / FORM SPLIT ── */
+  .main-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 74px);
+  }
+
+  /* Left panel */
+  .left-panel {
+    background: var(--primary);
+    padding: 72px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .left-panel::before {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    right: -80px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.03);
+    pointer-events: none;
+  }
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #ffd166;
+  }
+  .headline {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4.5vw, 58px);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.05;
+    letter-spacing: .02em;
+    color: #fff;
+  }
+  .headline em { font-style: normal; color: #ffd166; }
+  .subtext {
+    color: rgba(255,255,255,.85);
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 440px;
+  }
+
+  /* Promise list */
+  .promise-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .promise-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 16px;
+    color: rgba(255,255,255,.88);
+    line-height: 1.5;
+  }
+  .check-circle {
+    width: 24px; height: 24px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .check-circle svg { width: 13px; height: 13px; }
+
+  /* Divider */
+  .panel-divider {
+    width: 48px;
+    height: 3px;
+    background: #ffd166;
+  }
+
+  /* Team photo strip */
+  .team-strip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .team-strip img {
+    width: 120px;
+    height: 80px;
+    object-fit: cover;
+    object-position: top;
+    opacity: .85;
+  }
+  .team-strip-text {
+    font-size: 14px;
+    color: rgba(255,255,255,.7);
+    line-height: 1.5;
+  }
+  .team-strip-text strong {
+    display: block;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-bottom: 2px;
+  }
+
+  /* Right panel */
+  .right-panel {
+    background: var(--white);
+    padding: 72px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .form-label {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .form-title {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2.5vw, 32px);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--primary);
+    letter-spacing: .03em;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .form-sub {
+    font-size: 14px;
+    color: var(--mid-gray);
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+  .hs-form-wrapper { width: 100%; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--light-gray);
+    border-top: 1px solid var(--border);
+    padding: 24px 40px;
+  }
+  .trust-bar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--dark-gray);
+  }
+  .trust-item .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  .lp-footer { background: var(--primary); padding: 32px 40px; }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-logo img { height: 36px; width: auto; }
+  .footer-contact { color: rgba(255,255,255,.75); font-size: 14px; text-align: center; }
+  .footer-contact a { color: #fff; text-decoration: none; }
+  .footer-contact a:hover { color: #ffd166; }
+  .footer-legal { font-size: 12px; color: rgba(255,255,255,.5); text-align: right; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .main-split { grid-template-columns: 1fr; min-height: auto; }
+    .left-panel { padding: 52px 24px; }
+    .right-panel { padding: 48px 24px; }
+    .lp-nav { padding: 12px 20px; }
+    .trust-bar-inner { gap: 24px; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-legal { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="lp-nav">
+  <div class="logo">
+    <a href="https://bridgesaw.com/">
+      <img src="https://bridgesaw.com/wp-content/uploads/mte_logo.png" alt="MTE BridgeSaw" onerror="this.style.display='none'">
+    </a>
+  </div>
+  <a href="tel:8772621500" class="phone">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C9.61 21 3 14.39 3 6a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+    877.262.1500
+  </a>
+</nav>
+
+<!-- MAIN SPLIT -->
+<div class="main-split">
+
+  <!-- LEFT -->
+  <div class="left-panel">
+    <p class="eyebrow">Free 15-Minute Call — No Pressure</p>
+    <h1 class="headline">Talk to a Real<br><em>Technician.</em><br>Today.</h1>
+    <div class="panel-divider"></div>
+    <p class="subtext">Pick a time that works for you and get on a call with one of our factory-trained stone fabrication experts. Whether you're looking at a new machine, need service, or just have questions — we'll give you straight answers.</p>
+
+    <ul class="promise-list">
+      <li>
+        <span class="check-circle"><svg viewBox="0 0 13 13" fill="none" stroke="white" stroke-width="2"><polyline points="1,6 4.5,9.5 12,2"/></svg></span>
+        Real technician — not a sales rep or call center
+      </li>
+      <li>
+        <span class="check-circle"><svg viewBox="0 0 13 13" fill="none" stroke="white" stroke-width="2"><polyline points="1,6 4.5,9.5 12,2"/></svg></span>
+        15 minutes, no obligation, no pitch
+      </li>
+      <li>
+        <span class="check-circle"><svg viewBox="0 0 13 13" fill="none" stroke="white" stroke-width="2"><polyline points="1,6 4.5,9.5 12,2"/></svg></span>
+        We service all makes and models — bring any question
+      </li>
+      <li>
+        <span class="check-circle"><svg viewBox="0 0 13 13" fill="none" stroke="white" stroke-width="2"><polyline points="1,6 4.5,9.5 12,2"/></svg></span>
+        Available same-day or schedule ahead
+      </li>
+    </ul>
+
+    <div class="team-strip">
+      <img src="https://bridgesaw.com/wp-content/uploads/mte_home_about.jpg" alt="MTE BridgeSaw Team" onerror="this.style.display='none'">
+      <div class="team-strip-text">
+        <strong>The MTE Team</strong>
+        US-based. Factory-trained.<br>Standing by right now.
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-panel">
+    <p class="form-label">Book Your Call</p>
+    <h2 class="form-title">Choose a Time<br>That Works for You</h2>
+    <p class="form-sub">Fill out the form below and we'll confirm your call time shortly. Same-day availability most days.</p>
+    <div class="hs-form-wrapper">
+      <script src="https://js.hsforms.net/forms/embed/45201825.js" defer></script>
+      <div class="hs-form-frame" data-region="na1" data-form-id="24a5e7d1-5127-4663-9faf-ccabd95c9e50" data-portal-id="45201825"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <span class="trust-item"><span class="dot"></span>In Business Since 2010</span>
+    <span class="trust-item"><span class="dot"></span>24/7 Live Support</span>
+    <span class="trust-item"><span class="dot"></span>All Makes &amp; Models Serviced</span>
+    <span class="trust-item"><span class="dot"></span>3-Year Machine Warranty</span>
+    <span class="trust-item"><span class="dot"></span>3 Nationwide Parts Warehouses</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="lp-footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="https://bridgesaw.com/wp-content/uploads/mte_logo.png" alt="MTE BridgeSaw" onerror="this.style.display='none'">
+    </div>
+    <div class="footer-contact">
+      <a href="tel:8772621500">877.262.1500</a> &nbsp;|&nbsp;
+      <a href="mailto:info@bridgesaw.com">info@bridgesaw.com</a>
+    </div>
+    <div class="footer-legal">
+      © 2026 MTE Bridgesaw<br>
+      <a href="https://bridgesaw.com/privacy-policy" style="color:rgba(255,255,255,.5); text-decoration:none;">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
