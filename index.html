@@ -159,10 +159,11 @@
   /* Right panel */
   .right-panel {
     background: var(--white);
-    padding: 36px 48px;
+    padding: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: stretch;
+    overflow: hidden;
   }
   .form-label {
     font-family: var(--font-display);
@@ -190,6 +191,8 @@
     line-height: 1.5;
   }
   .hs-form-wrapper { width: 100%; }
+  .meetings-iframe-container { width: 100% !important; height: 100% !important; min-height: calc(100vh - 74px); }
+  .meetings-iframe-container iframe { width: 100% !important; height: 100% !important; min-height: calc(100vh - 74px); border: none; }
 
   /* ── TRUST BAR ── */
   .trust-bar {
@@ -303,9 +306,6 @@
 
   <!-- RIGHT -->
   <div class="right-panel">
-    <p class="form-label">Book Your Call</p>
-    <h2 class="form-title">Choose a Time<br>That Works for You</h2>
-    <p class="form-sub">Fill out the form below and we'll confirm your call time shortly. Same-day availability most days.</p>
     <!-- Start of Meetings Embed Script -->
     <div class="meetings-iframe-container" data-src="https://meetings.hubspot.com/tom-broschinsky?embed=true"></div>
     <script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
